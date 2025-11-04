@@ -367,7 +367,7 @@ class Task:
                     head_err.status,
                     head_err.message,
                 )
-                return None
+                raise head_err from None
 
             except (aiohttp.ClientError, OSError, ValueError, ContentRangeError) as head_err:
                 logging.warning('[%d] Head request for external file failed with unexpected error', self.task_id)
