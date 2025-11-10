@@ -184,6 +184,10 @@ class ConfigHelper:
         # return a list of black listed domains that should not be downloaded
         return self.get_property_or('download_domains_blacklist', [])
 
+    def get_download_urls_blacklist(self) -> List:
+        # return a list of black listed urls that should not be downloaded
+        return self.get_property_or('download_urls_blacklist', [])
+
     def get_cookies_text(self) -> str:
         # return the text to the cookies file, if it exists
         cookies_path = PT.get_cookies_path(self.get_misc_files_path())
@@ -246,6 +250,7 @@ class ConfigHelper:
             download_linked_files=self.get_download_linked_files(),
             download_domains_whitelist=self.get_download_domains_whitelist(),
             download_domains_blacklist=self.get_download_domains_blacklist(),
+            download_urls_blacklist=self.get_download_urls_blacklist(),
             cookies_text=self.get_cookies_text(),
             yt_dlp_options=self.get_yt_dlp_options(),
             video_passwords=self.get_video_passwords(),

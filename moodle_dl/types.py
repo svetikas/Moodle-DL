@@ -333,6 +333,7 @@ class DownloadOptions:
     download_linked_files: bool
     download_domains_whitelist: List
     download_domains_blacklist: List
+    download_urls_blacklist: List
     cookies_text: str
     yt_dlp_options: Dict
     video_passwords: Dict

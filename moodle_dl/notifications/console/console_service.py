@@ -60,7 +60,7 @@ class ConsoleService(NotificationService):
             print('')
 
         for task in failed_downloads:
-            Log.cyan(PT.to_valid_name(task.file.content_filename, is_file=True))
+            Log.cyan(f'{PT.to_valid_name(task.file.content_filename, is_file=True)} | {task.file.content_fileurl}')
             Log.error(f'\t{task.status.get_error_text()}')
 
         print('')

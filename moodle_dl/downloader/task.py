@@ -566,6 +566,10 @@ class Task:
         @return: True if the domain is filtered.
         """
 
+        # If URL itself is blacklisted
+        if self.file.content_fileurl in self.opts.download_urls_blacklist:
+            return True
+
         domain = urlparse.urlparse(self.file.content_fileurl).hostname
 
         if domain is None or domain == '':
